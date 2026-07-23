@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+hamlog_env/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Build
+build/
+dist/
+*.spec
+
+# Python packaging
+*.egg-info/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
