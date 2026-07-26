@@ -1,0 +1,6 @@
+# HAMLog Converter
+# Project dependencies
+
+pandas>=2.2.0
+Pillow>=11.0.0
+pyinstaller>=6.0.0

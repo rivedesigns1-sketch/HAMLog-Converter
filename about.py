@@ -1,7 +1,9 @@
 import tkinter as tk
-from PIL import Image, ImageTk
-from resources import LOGO
+from tkinter import ttk
 
+from PIL import Image, ImageTk
+
+from resources import LOGO
 from config import (
     PROGRAM_NAME,
     VERSION,
@@ -12,87 +14,160 @@ from config import (
 )
 
 
+def center_window(window):
+    """Centra una ventana en la pantalla."""
+
+    window.update_idletasks()
+
+    width = window.winfo_width()
+    height = window.winfo_height()
+
+    screen_width = window.winfo_screenwidth()
+    screen_height = window.winfo_screenheight()
+
+    x = (screen_width // 2) - (width // 2)
+    y = (screen_height // 2) - (height // 2)
+
+    window.geometry(f"{width}x{height}+{x}+{y}")
+
+
 def show_about(parent):
+    """Muestra la ventana 'Acerca de'."""
 
     about = tk.Toplevel(parent)
-# Cargar logo
-logo_image = Image.open(LOGO)
 
-logo_image.thumbnail((180, 180), Image.LANCZOS)
+    # -------------------------
+    # Apariencia
+    # -------------------------
 
-logo_photo = ImageTk.PhotoImage(logo_image)
+    style = ttk.Style()
+
+    available_themes = style.theme_names()
+
+    if "vista" in available_themes:
+        style.theme_use("vista")
+    elif "aqua" in available_themes:
+        style.theme_use("aqua")
+    elif "clam" in available_themes:
+        style.theme_use("clam")
 
     about.title(f"Acerca de {PROGRAM_NAME}")
-
-    about.geometry("430x500")
-
+    about.geometry("430x520")
     about.resizable(False, False)
 
     about.transient(parent)
     about.grab_set()
 
-logo_label = tk.Label(
-    about,
-    image=logo_photo
-)
+    # -------------------------
+    # Logo
+    # -------------------------
 
-logo_label.image = logo_photo
+    logo_photo = None
 
-logo_label.pack(pady=(15, 10))
+    try:
+        logo_image = Image.open(LOGO)
+        logo_image.thumbnail((180, 180), Image.LANCZOS)
+        logo_photo = ImageTk.PhotoImage(logo_image)
 
-    title = tk.Label(
+    except Exception as error:
+        print(f"No se pudo cargar el logo: {error}")
+
+    if logo_photo:
+
+        logo_label = tk.Label(
+            about,
+            image=logo_photo,
+            borderwidth=0,
+            highlightthickness=0
+        )
+
+        logo_label.image = logo_photo
+        logo_label.pack(pady=(20, 15))
+
+    # -------------------------
+    # Información
+    # -------------------------
+
+    title_label = ttk.Label(
         about,
         text=PROGRAM_NAME,
-        font=("Arial", 16, "bold")
+        font=("Helvetica", 18, "bold")
     )
 
-    title.pack(pady=(20, 5))
+    title_label.pack()
 
-    version = tk.Label(
+    version_label = ttk.Label(
         about,
         text=f"Versión {VERSION}",
-        font=("Arial", 11)
+        font=("Helvetica", 11)
     )
 
-    version.pack()
+    version_label.pack(pady=(5, 20))
 
-    description = tk.Label(
+    separator = ttk.Separator(
+        about,
+        orient="horizontal"
+    )
+
+    separator.pack(
+        fill="x",
+        padx=40,
+        pady=(10, 20)
+    )
+
+    description_label = ttk.Label(
         about,
         text=DESCRIPTION,
-        wraplength=350,
-        justify="center"
+        justify="center",
+        wraplength=350
     )
 
-    description.pack(pady=15)
+    description_label.pack(pady=(0, 20))
 
-    author = tk.Label(
+    developer_label = ttk.Label(
         about,
-        text=f"Autor: {AUTHOR}"
+        text="Desarrollado por",
+        font=("Helvetica", 10)
     )
 
-    author.pack()
+    developer_label.pack(pady=(10, 5))
 
-    callsign = tk.Label(
+    author_label = ttk.Label(
         about,
-        text=f"Callsign: {CALLSIGN}"
+        text=AUTHOR,
+        font=("Helvetica", 12, "bold")
     )
 
-    callsign.pack()
+    author_label.pack()
 
-    adif = tk.Label(
+    callsign_label = ttk.Label(
         about,
-        text=f"Compatible con ADIF {ADIF_VERSION}"
+        text=CALLSIGN,
+        font=("Helvetica", 11)
     )
 
-    adif.pack(pady=(10, 20))
+    callsign_label.pack(pady=(2, 15))
 
-    close_button = tk.Button(
+    adif_label = ttk.Label(
+        about,
+        text=f"Compatible con ADIF {ADIF_VERSION}",
+        font=("Helvetica", 10)
+    )
+
+    adif_label.pack()
+
+    # -------------------------
+    # Botón Cerrar
+    # -------------------------
+
+    close_button = ttk.Button(
         about,
         text="Cerrar",
-        width=12,
         command=about.destroy
     )
 
     close_button.pack()
 
-    about.focus()
+    center_window(about)
+
+    about.focus_set()

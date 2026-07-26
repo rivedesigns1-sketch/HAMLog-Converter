@@ -2,63 +2,22 @@ from about import show_about
 import tkinter as tk
 from tkinter import filedialog, messagebox
 from tkinter import ttk
-
+from PIL import Image, ImageTk
+from resources import (
+    LOGO,
+    ICON_PNG,
+)
 from csv_handler import load_csv
 from converter import convert_log
 from adif_writer import write_adif
 from config import (
     PROGRAM_NAME,
     VERSION,
-    AUTHOR,
-    CALLSIGN,
-    DESCRIPTION,
-    ADIF_VERSION,
 )
 
 selected_file = None
 
 
-    about_window = tk.Toplevel(window)
-
-    about_window.title(
-        "Acerca de"
-    )
-
-    about_window.geometry(
-        "350x250"
-    )
-
-
-    about_text = (
-        f"{PROGRAM_NAME} {VERSION}\n\n"
-        f"{DESCRIPTION}\n\n"
-        f"Desarrollado por:\n"
-        f"{CALLSIGN}\n\n"
-        "Compatible con ADIF 3.1.4"
-    )
-
-
-    label = tk.Label(
-        about_window,
-        text=about_text,
-        justify="center",
-        font=("Arial", 11)
-    )
-
-    label.pack(
-        pady=25
-    )
-
-
-    close_button = tk.Button(
-        about_window,
-        text="Cerrar",
-        command=about_window.destroy
-    )
-
-    close_button.pack(
-        pady=10
-    )
 
 def select_file():
     global selected_file
@@ -146,6 +105,21 @@ def convert_file():
             str(error)
         )
 
+def center_window(window):
+
+    window.update_idletasks()
+
+    width = window.winfo_width()
+    height = window.winfo_height()
+
+    screen_width = window.winfo_screenwidth()
+    screen_height = window.winfo_screenheight()
+
+    x = (screen_width // 2) - (width // 2)
+    y = (screen_height // 2) - (height // 2)
+
+    window.geometry(f"{width}x{height}+{x}+{y}")
+
 
 
 # -------------------------
@@ -153,21 +127,36 @@ def convert_file():
 # -------------------------
 
 window = tk.Tk()
-main_frame = ttk.Frame(
-    window,
-    padding=20
-)
 
-main_frame.pack(
-    fill="both",
-    expand=True
-)
+# Cargar el ícono de la aplicación
+try:
+    app_icon = tk.PhotoImage(file=ICON_PNG)
+    window.iconphoto(True, app_icon)
+
+except Exception as error:
+    print(f"No se pudo cargar el ícono: {error}")
+
+# Cargar el logo
+try:
+    logo_image = Image.open(LOGO)
+    logo_image.thumbnail((180, 180), Image.LANCZOS)
+    logo_photo = ImageTk.PhotoImage(logo_image)
+
+except Exception as error:
+    print(f"No se pudo cargar el logo: {error}")
+    logo_photo = None
+    
 style = ttk.Style()
 
-try:
+available_themes = style.theme_names()
+
+if "vista" in available_themes:
+    style.theme_use("vista")      # Windows
+elif "aqua" in available_themes:
+    style.theme_use("aqua")       # macOS
+elif "clam" in available_themes:
     style.theme_use("clam")
-except tk.TclError:
-    pass
+    
 # -------------------------
 # Barra de menú
 # -------------------------
@@ -220,39 +209,43 @@ menu_bar.add_cascade(
 
 window.config(menu=menu_bar)
 
-window.title(
-    f"{PROGRAM_NAME} {VERSION}"
-)
+window.title(PROGRAM_NAME)
 
-window.geometry("620x420")
+window.geometry("580x480")
 window.resizable(False, False)
 
+if logo_photo:
+    logo_label = ttk.Label(
+        window,
+        image=logo_photo
+    )
+    logo_label.image = logo_photo
+    logo_label.pack(pady=(25, 15))
 
-title = ttk.Label(
+title_label = ttk.Label(
     window,
     text=PROGRAM_NAME,
-    font=("Arial", 20, "bold")
+    font=("Helvetica", 18, "bold")
 )
+
+title_label.pack()
+
 version_label = ttk.Label(
     window,
-    text=f"Version {VERSION}"
+    text=f"Versión {VERSION}"
 )
 
-version_label.pack(pady=(0, 20))
-
-title.pack(
-    pady=(25, 15)
-)
+version_label.pack(pady=(5, 25))
 
 
 select_button = ttk.Button(
     window,
-    text="Seleccionar archivo CSV",
+    text="Seleccionar archivo CSV...",
     command=select_file
 )
 
 select_button.pack(
-    pady=5
+    pady=10
 )
 
 
@@ -283,8 +276,8 @@ status_label = ttk.Label(
     text="Esperando archivo..."
 )
 
-status_label.pack()
+status_label.pack(side="bottom", pady=15)
 
-
+center_window(window)
 
 window.mainloop()

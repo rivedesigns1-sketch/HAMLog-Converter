@@ -27,3 +27,13 @@ dist/
 
 # Temporary files
 *.tmp
+
+# IDEs
+.idea/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Environment variables
+.env

@@ -1,93 +1,184 @@
-# HAMLog Converter 1.0
+# <p align="center">HAMLog Converter</p>
 
-## Descripción
+<p align="center">
+  <img src="assets/images/logo.png" alt="HAMLog Converter Logo" width="220">
+</p>
 
-HAMLog Converter es una aplicación diseñada para radioaficionados que permite convertir archivos de registro HAM Log en formato CSV al formato ADIF estándar.
+<p align="center">
 
-El programa facilita la preparación de registros de contactos (QSOs) para ser utilizados en programas de gestión de logs y plataformas compatibles con ADIF.
+**CSV to ADIF Converter for Amateur Radio Operators**
 
----
+Version **1.0.0**
 
-## Características principales
+</p>
 
-- Conversión de archivos CSV a ADIF.
-- Compatibilidad con formato ADIF 3.1.4.
-- Obtención automática del campo OPERATOR desde el archivo CSV.
-- Validación de columnas requeridas.
-- Detección de datos incompletos.
-- Limpieza y normalización automática de información.
-- Interfaz gráfica sencilla y fácil de utilizar.
+<p align="center">
 
----
+![Python](https://img.shields.io/badge/Python-3.13-blue)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-success)
+![ADIF](https://img.shields.io/badge/ADIF-3.1.4-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## Formato de entrada requerido
-
-El archivo CSV debe contener las siguientes columnas:
-CALL
-OPERATOR
-QSO_DATE
-TIME_ON
-FREQ
-BAND
-MODE
-RST_SNT
-RST_RCVD
-
-
-Ejemplo:
-
-| CALL | OPERATOR | QSO_DATE | TIME_ON | BAND | MODE |
-|---|---|---|---|---|---|
-| KP4ABC | WP4TZY | 20260720 | 143500 | 20M | FT8 |
+</p>
 
 ---
 
-## Funcionamiento
+# Overview
 
-1. Seleccione el archivo CSV del registro HAM Log.
-2. Presione el botón **Convertir a ADIF**.
-3. Seleccione la ubicación donde desea guardar el archivo `.adi`.
-4. El programa generará un archivo compatible con ADIF.
+HAMLog Converter is a desktop application developed for Amateur Radio operators who need to convert logbooks from **CSV** format into the **ADIF 3.1.4** standard.
 
----
-
-## Validaciones
-
-HAMLog Converter verifica:
-
-- Que todas las columnas necesarias existan.
-- Que los campos importantes no estén vacíos.
-- Que los datos sean limpiados antes de generar el archivo ADIF.
-
-Si encuentra un problema, mostrará un mensaje indicando la causa.
+The application focuses on simplicity, reliability and ease of use, allowing operators to prepare their logs for import into services such as **QRZ**, **eQSL**, **Logbook of The World (LoTW)** and other software compatible with the ADIF standard.
 
 ---
 
-## Información del programa
+# Features
 
-**Nombre:** HAMLog Converter  
-**Versión:** 1.0  
-**Desarrollador:** WP4TZY  
-
----
-
-## Tecnologías utilizadas
-
-- Python
-- Tkinter
-- Pandas
+- ✅ CSV to ADIF conversion
+- ✅ ADIF 3.1.4 compatible
+- ✅ Automatic validation of required fields
+- ✅ User-friendly graphical interface
+- ✅ Native support for Windows and macOS
+- ✅ About window
+- ✅ Custom application icon
+- ✅ Modern project architecture
 
 ---
 
-## Compatibilidad
+# Screenshots
 
-Preparado para funcionar en:
+## Main Window
 
-- macOS
-- Windows
+> *(Add screenshot: docs/screenshots/main-window.png)*
 
 ---
 
-## Licencia
+## About Window
 
-Proyecto desarrollado para facilitar la gestión de registros de radioaficionados y la conversión de formatos de log.
+> *(Add screenshot: docs/screenshots/about-window.png)*
+
+---
+
+## Successful Conversion
+
+> *(Add screenshot: docs/screenshots/conversion-success.png)*
+
+---
+
+# Requirements
+
+- Python 3.13 or newer
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# Building
+
+To build the application:
+
+```bash
+python build.py
+```
+
+The executable will be generated inside:
+
+```text
+dist/
+```
+
+---
+
+# Project Structure
+
+```text
+HAMLog Converter
+│
+├── assets/
+│   ├── icons/
+│   └── images/
+│
+├── tools/
+│
+├── about.py
+├── adif_writer.py
+├── build.py
+├── config.py
+├── converter.py
+├── csv_handler.py
+├── main.py
+├── resources.py
+│
+├── CHANGELOG.md
+├── LICENSE
+├── README.md
+├── RELEASE_NOTES.md
+├── requirements.txt
+└── .gitignore
+```
+
+---
+
+# Tested On
+
+| Operating System | Status |
+|-----------------|--------|
+| Windows 11 | ✅ |
+| macOS | ✅ |
+
+---
+
+# Roadmap
+
+## Version 1.1
+
+Planned improvements:
+
+- Multiple CSV formats
+- User preferences
+- Automatic update checker
+- Additional ADIF validation
+- Localization (English / Spanish)
+
+---
+
+# Developer
+
+**Luis Rivera**
+
+Amateur Radio Callsign
+
+**WP4TZY**
+
+---
+
+# License
+
+Distributed under the **MIT License**.
+
+See the LICENSE file for details.
+
+---
+
+# Changelog
+
+See **CHANGELOG.md**
+
+---
+
+# Acknowledgments
+
+Special thanks to the Amateur Radio community for continuing to promote experimentation, communication and technical learning around the world.
+
+---
+
+<p align="center">
+
+**73!**
+
+Made with ❤️ for Amateur Radio Operators.
+
+</p>

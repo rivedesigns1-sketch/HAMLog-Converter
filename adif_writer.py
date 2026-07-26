@@ -1,3 +1,8 @@
+from config import (
+    PROGRAM_NAME,
+    ADIF_VERSION,
+)
+
 def write_adif(data, filename):
     """
     Exporta un DataFrame HAM Log al formato ADIF estándar.
@@ -28,8 +33,8 @@ def write_adif(data, filename):
     with open(filename, "w", encoding="utf-8") as file:
 
         # Encabezado ADIF
-        file.write("<ADIF_VER:5>3.1.4\n")
-        file.write("<PROGRAMID:17>HAMLog Converter\n")
+        file.write(f"<ADIF_VER:{len(ADIF_VERSION)}>{ADIF_VERSION}\n")
+        file.write(f"<PROGRAMID:{len(PROGRAM_NAME)}>{PROGRAM_NAME}\n")
         file.write("<EOH>\n\n")
 
         # Escribir cada QSO
