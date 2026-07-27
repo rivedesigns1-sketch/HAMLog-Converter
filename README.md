@@ -8,6 +8,70 @@
 
 **CSV to ADIF Converter for Amateur Radio Operators**
 
+# 🚀 Quick Start
+
+## Windows
+
+1. Download **HAMLog Converter.exe** from the **Releases** page.
+2. Double-click the executable.
+3. If Windows SmartScreen appears, click **More info** → **Run anyway**.
+
+---
+
+## macOS
+
+1. Download **HAMLog Converter-macOS.zip** from the **Releases** page.
+2. Extract the ZIP file.
+3. Open **HAMLog Converter.app**.
+4. If macOS reports that the application is from an unidentified developer:
+   - Right-click the application.
+   - Select **Open**.
+   - Click **Open** again.
+
+---
+
+## Source Code
+
+Clone the repository:
+
+```bash
+git clone https://github.com/rivedesigns1-sketch/HAMLog-Converter.git
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv hamlog_env
+```
+
+Activate it:
+
+### macOS / Linux
+
+```bash
+source hamlog_env/bin/activate
+```
+
+### Windows
+
+```bash
+hamlog_env\Scripts\activate
+```
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
+python main.py
+```
+
+---
+
 Version **1.0.0**
 
 </p>
